@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unidad de Igualdad de Género | FGJNL</title>
+
+  <!-- Fuente (puedes servirla local si lo prefieres) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple-nav-1: #8c3cb1;
+      --purple-nav-2: #e45ca8;
+      --purple-dark: #7b2f9c;
+      --purple-mid:  #a571af;
+      --purple-soft: #bfa3d7;
+      --pink:        #ea5aa9;
+      --orange:      #f48a3b;
+      --yellow:      #ffd85f;
+      --bg-body:     #f4f2f9;
+      --bg-contact:  #e7e4ec;
+      --text-main:   #333333;
+      --text-soft:   #555555;
+      --card-bg:     #ffffff;
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius-lg:   18px;
+      --radius-pill: 40px;
+      --transition-fast: 0.2s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Layout general */
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--purple-dark);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    p {
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+
+    .section-subtitle {
+      max-width: 900px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .section-divider {
+      width: 80px;
+      height: 3px;
+      border-radius: 999px;
+      margin: 0 auto 32px;
+      background: var(--purple-dark);
+    }
+
+    /* Botones */
+
+    .btn-primary,
+    .btn-outline,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--purple-dark), var(--pink));
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border: 2px solid var(--purple-soft);
+      color: var(--purple-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--purple-dark);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pin::before {
+      content: "📍";
+      font-size: 1rem;
+    }
+
+    /* Botón accesibilidad */
+
+    .accessibility-button {
+      position: fixed;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      z-index: 999;
+    }
+
+    .accessibility-button button {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: #0ba9ff;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .accessibility-button button span {
+      display: block;
+      line-height: 40px;
+    }
+
+    /* NAV */
+
+    header {
+      background: linear-gradient(90deg, var(--purple-nav-1), var(--purple-nav-2));
+      color: #ffffff;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0 16px 3px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-links a + a {
+      border-left: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--yellow);
+      border-radius: 999px;
+    }
+
+    /* HERO / INICIO */
+
+    .hero {
+      background-color: #ffffff;
+      padding: 42px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      color: var(--text-soft); /* gris como en el prototipo */
+    }
+
+    .hero-subtitle {
+      margin-bottom: 12px;
+      font-weight: 400;
+      color: #777777;
+      font-size: 0.95rem;
+    }
+
+    .hero-logo {
+      max-width: 260px;
+      margin-bottom: 12px;
+    }
+
+    .hero-logo img {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-figure {
+      position: relative;
+      min-height: 220px;
+      /* sin tarjeta ni sombra para que se funda con el fondo */
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-description {
+      grid-column: 1 / -1;
+      margin-top: 20px;
+      text-align: center;
+      color: #444444;   /* más énfasis */
+      font-weight: 500;
+    }
+
+    /* QUIÉNES SOMOS */
+
+    .section-who {
+      background: linear-gradient(180deg, #b577c9, #b2a3ba);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .section-who h2 {
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .section-who .section-divider {
+      background: #ffffff;
+      margin-bottom: 26px;
+    }
+
+    .section-who p {
+      color: #ffffff;
+    }
+
+    .who-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr);
+      justify-items: center;
+      gap: 26px;
+    }
+
+    .who-text {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .who-text p {
+      margin-bottom: 18px;
+    }
+
+    .who-media {
+      margin: 0 auto;
+      max-width: 480px;   /* más grande */
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: #c0b0d2;
+      min-height: 260px;
+      cursor: pointer;    /* indica que se puede ampliar */
+    }
+
+    .who-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Lightbox imagen ¿Quiénes somos? */
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* PROGRAMAS */
+
+    .section-programas {
+      background: #ffffff;
+      position: relative;
+    }
+
+    .section-programas h2 {
+      color: var(--purple-dark);
+    }
+
+    .section-programas .section-divider {
+      background: var(--purple-dark);
+    }
+
+    .programas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      justify-items: center;
+    }
+
+    .program-card {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 0;
+      padding: 0;
+      background: transparent;   /* sin fondo lila */
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .program-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* centrar LECTURAS con propósito (5to elemento) */
+    .programas-grid .program-card:nth-child(5) {
+      grid-column: 2 / 3;
+    }
+
+    /* PUNTO DE FORMACIÓN */
+
+    .section-formacion {
+      background: linear-gradient(180deg, #f9eaff, #f3e4ff);
+      text-align: center;
+    }
+
+    .section-formacion h2 {
+      color: var(--purple-dark);
+    }
+
+    .section-formacion .section-divider {
+      background: var(--purple-dark);
+    }
+
+    .formacion-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .formacion-pill {
+      min-width: 260px;          /* más grande */
+      border-radius: 999px;
+      padding: 18px 32px;        /* más alto y ancho */
+      background: #ffffff;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid transparent;
+      background-image:
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(90deg, #0fa3ff, #e45ca8);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .formacion-pill img {
+      max-height: 70px;          /* logos más grandes */
+      width: auto;
+    }
+
+    /* ALERTA DE VIOLENCIA */
+
+    .section-alerta {
+      background: linear-gradient(90deg, #f48a3b, #f16854, #e44f91);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .section-alerta h2 {
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .section-alerta .section-divider {
+      background: #ffd85f;
+    }
+
+    .section-alerta p {
+      color: #ffe8f5;
+      margin-bottom: 22px;
+    }
+
+    /* POLÍTICAS INTERNAS */
+
+    .section-politicas {
+      background: linear-gradient(180deg, #f3d9ff, #a571af);
+    }
+
+    .section-politicas h2 {
+      color: #ffffff;
+    }
+
+    .section-politicas .section-divider {
+      background: #ffffff;
+    }
+
+    .section-politicas .section-subtitle {
+      color: #ffffff;
+    }
+
+    .politicas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .politica-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .politica-img {
+      width: 100%;
+      max-width: 120px;
+      margin: 0 auto 6px;
+      border-radius: 6px;
+    }
+
+    .politica-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--purple-dark);
+    }
+
+    .politica-text {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      flex: 1;
+    }
+
+    .politica-card .btn-outline {
+      margin-top: 4px;
+      padding-inline: 14px;
+      font-size: 0.8rem;
+    }
+
+    /* COLABORACIONES */
+
+    .section-colaboraciones {
+      background: linear-gradient(90deg, #f78a3c, #f16856, #e45ca8);
+      color: #ffffff;
+    }
+
+    .section-colaboraciones h2 {
+      color: #ffffff;
+    }
+
+    .section-colaboraciones .section-divider {
+      background: #ffd85f;
+    }
+
+    .colab-wrapper {
+      margin-top: 22px;
+    }
+
+    .colab-carousel {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .colab-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .colab-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .colab-card {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 18px;
+      padding: 14px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .colab-card img {
+      max-height: 70px;
+      width: auto;
+    }
+
+    /* SALAS DE LACTANCIA */
+
+    .section-lactancia {
+      background: linear-gradient(180deg, #fde8ff, #f7ecff);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-lactancia h2 {
+      color: var(--purple-dark);
+    }
+
+    .section-lactancia .section-divider {
+      background: var(--purple-dark);
+    }
+
+    .lactancia-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      max-width: 45%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .section-lactancia .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-lactancia p {
+      max-width: 800px;
+      margin: 0 auto 24px;
+    }
+
+    /* CONTACTO */
+
+    .section-contacto {
+      background: var(--bg-contact);
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      text-align: left;
+      color: var(--text-soft);
+    }
+
+    .contact-info p {
+      margin-bottom: 16px;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+    }
+
+    .contact-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .contact-icon {
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    form {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #c3c0d0;
+      padding: 8px 10px;
+      font: inherit;
+      resize: vertical;
+      min-height: 38px;
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 110px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--purple-dark);
+      box-shadow: 0 0 0 2px rgba(165, 74, 182, 0.17);
+    }
+
+    .form-actions {
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .form-actions .btn-primary {
+      padding-inline: 24px;
+    }
+
+    footer {
+      padding: 18px 16px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      background: #e0dde8;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 992px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-figure {
+        order: -1;
+      }
+
+      .politicas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        position: static;
+      }
+
+      .nav-bar {
+        justify-content: center;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        padding: 4px 10px 3px;
+      }
+
+      .nav-links a + a {
+        border-left: none;
+      }
+
+      section {
+        padding: 46px 0;
+      }
+
+      .programas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .colab-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .accessibility-button {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+      }
+
+      .lactancia-bg {
+        max-width: 60%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .programas-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .politicas-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .colab-cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón accesibilidad (placeholder) -->
+  <div class="accessibility-button">
+    <button type="button" aria-label="Opciones de accesibilidad">
+      <span>☰</span>
+    </button>
+  </div>
+
+  <!-- NAV -->
+  <header>
+    <div class="container nav-bar">
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#quienes">¿Quiénes somos?</a>
+        <a href="#programas">Programas</a>
+        <a href="#formacion">Punto de formación</a>
+        <a href="#alerta">Alerta de violencia de género contra las mujeres</a>
+        <a href="#politicas">Políticas internas</a>
+        <a href="#colaboraciones">Colaboración</a>
+        <a href="#lactancia">Salas de lactancia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- INICIO -->
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">¡Bienvenidas y bienvenidos!</h1>
+          <p class="hero-subtitle">al micrositio de la</p>
+
+          <!-- LOGO UIG -->
+          <div class="hero-logo">
+            <img src="assets/img/logo-uig.png" alt="Unidad de Igualdad de Género">
+          </div>
+        </div>
+
+        <!-- Imagen de personas en acuarela -->
+        <div class="hero-figure">
+          <img src="assets/img/hero-personas.png" alt="Personas de diferentes perfiles representando la igualdad de género">
+        </div>
+
+        <p class="hero-description">
+          Aquí encontrarás información sobre nuestras acciones, servicios y líneas de trabajo orientadas
+          a fortalecer una cultura institucional basada en la igualdad, la equidad y la no discriminación
+          en la Fiscalía General de Justicia del Estado de Nuevo León.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes" class="section-who">
+      <div class="container">
+        <h2>¿Quiénes somos?</h2>
+        <div class="section-divider"></div>
+
+        <div class="who-layout">
+          <div class="who-text">
+            <p>
+              Somos la Unidad de Igualdad de Género de la Fiscalía General de Justicia del Estado de Nuevo León,
+              un área especializada encargada de promover, fortalecer y transversalizar la igualdad sustantiva
+              entre mujeres y hombres dentro de la institución.
+            </p>
+
+            <button class="btn-primary">Conoce más</button>
+          </div>
+
+          <!-- Imagen central -->
+          <div class="who-media">
+            <img src="assets/img/quienes-somos.jpeg" alt="Equipo de la Unidad de Igualdad de Género">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox de ¿Quiénes somos? -->
+    <div id="who-lightbox" class="lightbox" aria-hidden="true">
+      <img src="" alt="Vista ampliada de la imagen de ¿Quiénes somos?">
+    </div>
+
+    <!-- PROGRAMAS -->
+    <section id="programas" class="section-programas">
+      <div class="container">
+        <h2>Programas</h2>
+        <div class="section-divider"></div>
+
+        <p class="section-subtitle">
+          En esta sección encontrarás los programas y actividades que integran las iniciativas impulsadas
+          por nuestra Unidad para fortalecer la cultura institucional, promover entornos libres de violencia
+          y avanzar hacia una igualdad sustantiva.
+        </p>
+
+        <div class="programas-grid">
+          <div class="program-card">
+            <img src="assets/img/programa-ocho-rumbo-8m.png" alt="Programa Ocho rumbo al 8M">
+          </div>
+          <div class="program-card">
+            <img src="assets/img/programa-mujeres-que-inspiran.png" alt="Mujeres que inspiran 8M">
+          </div>
+          <div class="program-card">
+            <img src="assets/img/programa-leadher.png" alt="Programa LEADHER">
+          </div>
+          <div class="program-card">
+            <img src="assets/img/programa-masculinidades.png" alt="Masculinidades corresponsables">
+          </div>
+          <div class="program-card">
+            <img src="assets/img/programa-lecturas-con-proposito.png" alt="Lecturas con propósito">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUNTO DE FORMACIÓN -->
+    <section id="formacion" class="section-formacion">
+      <div class="container">
+        <h2>Punto de formación</h2>
+        <div class="section-divider"></div>
+
+        <div class="formacion-grid">
+          <a href="#" class="formacion-pill">
+            <img src="assets/img/punto-campus-virtual.png" alt="Campus Virtual">
+          </a>
+          <a href="#" class="formacion-pill">
+            <img src="assets/img/punto-conferencias.png" alt="Conferencias magistrales">
+          </a>
+          <a href="#" class="formacion-pill">
+            <img src="assets/img/punto-infografias.png" alt="Infografías">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTA DE VIOLENCIA DE GÉNERO -->
+    <section id="alerta" class="section-alerta">
+      <div class="container">
+        <h2>Alerta de violencia de género contra las mujeres</h2>
+        <div class="section-divider"></div>
+        <p>
+          Conoce las acciones que la Fiscalía General de Justicia realiza para atender la Alerta de
+          Violencia de Género contra las Mujeres en el estado.
+        </p>
+        <button class="btn-ghost">¿En qué estamos trabajando?</button>
+      </div>
+    </section>
+
+    <!-- POLÍTICAS INTERNAS -->
+    <section id="politicas" class="section-politicas">
+      <div class="container">
+        <h2>Políticas internas</h2>
+        <div class="section-divider"></div>
+
+        <p class="section-subtitle">
+          Normas y lineamientos que orientan la actuación institucional para garantizar espacios seguros,
+          inclusivos y libres de violencia.
+        </p>
+
+        <div class="politicas-grid">
+          <article class="politica-card">
+            <img class="politica-img" src="assets/img/politica-protocolo-acoso.png" alt="Portada protocolo de acoso y hostigamiento sexual">
+            <h3 class="politica-title">Protocolo de acoso y hostigamiento sexual</h3>
+            <p class="politica-text">
+              Procedimientos, medidas y rutas de atención para prevenir, atender y sancionar el acoso y hostigamiento sexual.
+            </p>
+            <button class="btn-outline">Más información</button>
+          </article>
+
+          <article class="politica-card">
+            <img class="politica-img" src="assets/img/politica-guia-actuacion.png" alt="Guía de actuación">
+            <h3 class="politica-title">Guía de actuación</h3>
+            <p class="politica-text">
+              Orientaciones prácticas para la atención de casos desde una perspectiva de igualdad y no discriminación.
+            </p>
+            <button class="btn-outline">Más información</button>
+          </article>
+
+          <article class="politica-card">
+            <img class="politica-img" src="assets/img/politica-lenguaje-incluyente.png" alt="Guía para el uso de lenguaje incluyente">
+            <h3 class="politica-title">
+              Guía para el uso de lenguaje incluyente y con perspectiva de género
+            </h3>
+            <p class="politica-text">
+              Recomendaciones sobre el uso de lenguaje incluyente para favorecer entornos libres de estereotipos de género.
+            </p>
+            <button class="btn-outline">Más información</button>
+          </article>
+
+          <article class="politica-card">
+            <img class="politica-img" src="assets/img/politica-norma-mexicana.png" alt="Norma Mexicana NMX-R-025-SCFI-2015">
+            <h3 class="politica-title">
+              Norma Mexicana NMX-R-025-SCFI-2015 en Igualdad Laboral y No Discriminación
+            </h3>
+            <p class="politica-text">
+              Conjunto de criterios y buenas prácticas para asegurar la igualdad de oportunidades en el ámbito laboral.
+            </p>
+            <button class="btn-outline">Más información</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLABORACIONES -->
+    <section id="colaboraciones" class="section-colaboraciones">
+      <div class="container">
+        <h2>Colaboraciones</h2>
+        <div class="section-divider"></div>
+
+        <div class="colab-wrapper">
+          <div class="colab-carousel">
+            <button class="colab-arrow" type="button" aria-label="Anterior">&#9664;</button>
+
+            <div class="colab-cards">
+              <div class="colab-card">
+                <img src="assets/img/colaboracion-1.png" alt="Logo de institución aliada 1">
+              </div>
+              <div class="colab-card">
+                <img src="assets/img/colaboracion-2.png" alt="Logo de institución aliada 2">
+              </div>
+              <div class="colab-card">
+                <img src="assets/img/colaboracion-3.png" alt="Logo de institución aliada 3">
+              </div>
+            </div>
+
+            <button class="colab-arrow" type="button" aria-label="Siguiente">&#9654;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALAS DE LACTANCIA -->
+    <section id="lactancia" class="section-lactancia">
+      <img src="assets/img/bg-lactancia.svg" alt="" class="lactancia-bg">
+
+      <div class="container">
+        <h2>Salas de lactancia</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          En apoyo a las madres lactantes, la Fiscalía General de Justicia cuenta con diferentes lactarios
+          en sus instalaciones, siendo espacios seguros y dignos para amamantar o extraer leche materna.
+        </p>
+
+        <button class="btn-primary btn-pin">
+          Conoce las ubicaciones
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section-contacto">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h3>Contacto</h3>
+          <p>
+            Si deseas más información, tienes alguna duda o necesitas asesoría en materia de igualdad de género,
+            puedes comunicarte con nosotros.
+          </p>
+
+          <p><strong>Te atenderemos con gusto.</strong></p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-icon">📞</span>
+              <span>Llámanos: 81 2020 4100 ext. 5964</span>
+            </li>
+            <li>
+              <span class="contact-icon">✉️</span>
+              <span>Envíanos un correo: <a href="mailto:unidad.genero@fiscalianl.gob.mx">unidad.genero@fiscalianl.gob.mx</a></span>
+            </li>
+            <li>
+              <span class="contact-icon">📍</span>
+              <span>Alejandro de Humboldt #800, Col. Centro, C.P. 64000, Monterrey, N.L.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <form>
+            <div class="form-row">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-row">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" required>
+            </div>
+
+            <div class="form-row">
+              <label for="asunto">Asunto</label>
+              <input type="text" id="asunto" name="asunto">
+            </div>
+
+            <div class="form-row">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-primary" type="submit">Enviar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Micrositio de la Unidad de Igualdad de Género – Fiscalía General de Justicia del Estado de Nuevo León.
+  </footer>
+
+  <!-- JS ligero para lightbox de ¿Quiénes somos? -->
+  <script>
+    (function () {
+      const whoImg = document.querySelector('.who-media img');
+      const lightbox = document.getElementById('who-lightbox');
+      if (!whoImg || !lightbox) return;
+
+      const lightboxImg = lightbox.querySelector('img');
+
+      const openLightbox = () => {
+        lightboxImg.src = whoImg.src;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      };
+
+      whoImg.addEventListener('click', openLightbox);
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
